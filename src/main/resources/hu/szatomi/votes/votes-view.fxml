@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane minHeight="600.0" minWidth="800.0" prefHeight="650.0" prefWidth="1150.0"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="hu.szatomi.votes.VotesController">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="File">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onClose" text="Close" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onAbout" text="About" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <bottom>
+        <ProgressBar minWidth="800.0" prefWidth="200.0" progress="0.0" BorderPane.alignment="CENTER" />
+    </bottom>
+    <left>
+        <VBox prefWidth="200.0" spacing="6.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <Label text="Name" />
+            <TextField fx:id="nameField" onAction="#onApply" />
+            <Label text="Party" />
+            <ComboBox fx:id="partyComboBox" maxWidth="Infinity" />
+            <Label text="Birthday from" />
+            <DatePicker fx:id="fromDatePicker" maxWidth="Infinity" />
+            <Label text="Birthday to" />
+            <DatePicker fx:id="toDatePicker" maxWidth="Infinity" />
+            <Label fx:id="errorLabel" textFill="RED" wrapText="true" />
+            <HBox spacing="6.0">
+                <Button onAction="#onApply" text="Apply" />
+                <Button onAction="#onReset" text="Reset" />
+            </HBox>
+        </VBox>
+    </left>
+    <right>
+        <VBox prefWidth="210.0" spacing="6.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <Label fx:id="displayedLabel" />
+            <Label fx:id="tiszaLabel" />
+            <Label fx:id="fideszLabel" />
+            <Label fx:id="miHazankLabel" />
+            <Separator />
+            <Label fx:id="averageAgeLabel" />
+            <Label fx:id="youngestLabel" />
+            <Label fx:id="oldestLabel" />
+            <Label fx:id="townLabel" wrapText="true" />
+        </VBox>
+    </right>
+    <center>
+        <TableView fx:id="votesTableView" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="80.0" text="Id" />
+                <TableColumn fx:id="firstNameColumn" prefWidth="90.0" text="First Name" />
+                <TableColumn fx:id="lastNameColumn" prefWidth="90.0" text="Last Name" />
+                <TableColumn fx:id="birthdayColumn" prefWidth="90.0" text="Birthday" />
+                <TableColumn fx:id="addressColumn" prefWidth="260.0" text="Address" />
+                <TableColumn fx:id="partyColumn" prefWidth="100.0" text="Voted Party" />
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
